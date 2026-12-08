@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request Received — The Turnaround Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1A3020;
+    --gold: #D4AF37;
+    --dgold: #B8860B;
+    --mist: #EDF5EC;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--mist);
+    font-family: 'Jost', 'Liberation Sans', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .wrap {
+    max-width: 540px;
+    text-align: center;
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', 'P052', Georgia, serif;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 48px;
+  }
+  .mark {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+  }
+  .mark svg { width: 28px; height: 28px; }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dgold);
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', 'P052', Georgia, serif;
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--forest);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--forest);
+    line-height: 1.7;
+    opacity: 0.8;
+    margin-bottom: 12px;
+  }
+  .back-link {
+    display: inline-block;
+    margin-top: 36px;
+    background: var(--forest);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 13px 32px;
+    border-radius: 2px;
+    text-decoration: none;
+  }
+  .back-link:hover { opacity: 0.9; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="logo">The Turnaround Desk</div>
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <div class="eyebrow">Request received</div>
+    <h1>We'll be in touch within one business day.</h1>
+    <p>Your consultation request has been submitted. We'll review your situation and reach out to confirm your 30-minute session and send your intake form.</p>
+    <p>In the meantime, feel free to reach out directly at <a href="mailto:zwilliams@theturnarounddesk.com" style="color:var(--dgold);">zwilliams@theturnarounddesk.com</a>.</p>
+    <a href="https://theturnarounddesk.com" class="back-link">Back to The Turnaround Desk</a>
+  </div>
+</body>
+</html>
