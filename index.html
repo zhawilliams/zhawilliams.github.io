@@ -13,6 +13,8 @@ body{font-family:'Jost',sans-serif;color:var(--text);background:#fff;}
 
 /* NAV */
 nav{background:var(--forest);padding:16px 48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.nav-hamburger{display:none;}
+.nav-mobile-menu{display:none;}
 .nav-logo{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:18px;font-weight:600;letter-spacing:0.04em;text-decoration:none;}
 .nav-links{display:flex;gap:24px;align-items:center;}
 .nav-links a{color:#EDF5EC;font-size:11px;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;opacity:0.85;transition:opacity 0.2s;}
@@ -192,10 +194,19 @@ footer{background:var(--forest);padding:36px 48px;}
   *, *::before, *::after { max-width: 100%; }
 
   /* NAV — hide text links, keep logo + CTA button */
-  nav { padding: 14px 20px; }
-  .nav-links a:not(.nav-cta) { display: none; }
-  .nav-links { gap: 0; }
+  nav { padding: 14px 20px; position: relative; }
+  .nav-links { display: none; }
   .nav-logo { font-size: 15px; line-height: 1.25; max-width: 140px; }
+  .nav-hamburger { display: flex; flex-direction: column; justify-content: center; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+  .nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--gold); border-radius: 2px; transition: all 0.25s; }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-mobile-menu { display: none; flex-direction: column; background: var(--forest); border-top: 0.5px solid rgba(237,245,236,0.15); position: absolute; top: 100%; left: 0; right: 0; z-index: 200; }
+  .nav-mobile-menu.open { display: flex; }
+  .nav-mobile-menu a { color: #EDF5EC; font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; padding: 16px 20px; border-bottom: 0.5px solid rgba(237,245,236,0.1); opacity: 0.85; }
+  .nav-mobile-menu a:last-child { border-bottom: none; }
+  .nav-mobile-menu a.nav-cta { background: var(--gold); color: var(--forest); opacity: 1; font-weight: 500; }
 
   /* HERO */
   .hero { padding: 48px 20px 56px; }
@@ -267,7 +278,18 @@ footer{background:var(--forest);padding:36px 48px;}
     <a href="#about">About</a>
     <a href="#consultation" class="nav-cta">Free consultation</a>
   </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+<div class="nav-mobile-menu" id="mobileMenu">
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#method" class="mobile-link">Method</a>
+  <a href="#portfolio" class="mobile-link">Portfolio</a>
+  <a href="#results" class="mobile-link">Results</a>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#consultation" class="nav-cta mobile-link">Free consultation</a>
+</div>
 
 <!-- HERO -->
 <div class="hero">
@@ -733,5 +755,19 @@ footer{background:var(--forest);padding:36px 48px;}
   </div>
 </footer>
 
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', function() {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-link').forEach(function(link) {
+    link.addEventListener('click', function() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+</script>
 </body>
 </html>
